@@ -12,7 +12,7 @@ function app() {
     window: {}, document: { getElementById: () => node, querySelector: () => node },
     TextEncoder, TextDecoder, crypto: webcrypto,
   });
-  new Script(source + '\nthis.api={isWaiting,mergeSeed,normalize,renderWaiting,SEED,setRecords:records=>{olys=records}};').runInContext(context);
+  new Script(source + '\nthis.api={isWaiting,isWaitingCutoff,mergeSeed,normalize,renderWaiting,renderCutoffs,SEED,setRecords:records=>{olys=records}};').runInContext(context);
   return context.api;
 }
 
@@ -20,8 +20,8 @@ test('waiting list contains written stages with unknown results, including unkno
   const api = app();
   api.setRecords(api.SEED);
   const html = api.renderWaiting();
-  for (const id of ['ranepa_eco', 'shvb_math', 'phystech_eng', 'vp_eng', 'lomo_mechanics']) assert(html.includes(`data-open="${id}"`));
-  for (const id of ['mosh_phys', 'nto', 'mosh_eco']) assert(!html.includes(`data-open="${id}"`));
+  for (const id of ['ranepa_eco', 'shvb_math', 'phystech_eng', 'lomo_mechanics']) assert(html.includes(`data-open="${id}"`));
+  for (const id of ['mosh_phys', 'nto', 'mosh_eco', 'vp_math', 'vp_eco', 'vp_eng']) assert(!html.includes(`data-open="${id}"`));
   assert(api.isWaiting({ type: 'Отборочный этап', done: true, date: '' }));
   assert(!api.isWaiting({ type: 'Регистрация', done: true }));
   assert(!api.isWaiting({ type: 'Отборочный этап', done: false }));
@@ -76,4 +76,49 @@ test('incorrect energy registrations reset once; later user registration survive
     const skipped = api.mergeSeed(previous, { ...seed, v: seed.v + 1 }, oldVersion);
     assert.equal(skipped.stages.find(s => s.type === 'Регистрация').done, false);
   }
+});
+
+test('known scores without cutoffs appear separately from unknown results', () => {
+  const api = app();
+  api.setRecords(api.SEED);
+  const html = api.renderCutoffs();
+  for (const id of ['vp_math', 'vp_eco', 'vp_eng', 'internet_phys', 'zvezda_tech', 'zvezda_nat']) {
+    assert(html.includes(`data-open="${id}"`));
+    assert(!api.renderWaiting().includes(`data-open="${id}"`));
+  }
+  assert.equal((html.match(/data-open=/g) || []).length, 12);
+  assert(html.includes('92,86/100'));
+  for (const id of ['mosh_phys', 'nto', 'ranepa_eco']) assert(!html.includes(`data-open="${id}"`));
+});
+
+test('zero is a known score; completed status and cutoff flag determine waiting', () => {
+  const api = app();
+  for (const score of [0, '0', '92,86/100']) {
+    const stage = { type: 'Отборочный этап', done: true, score };
+    assert(api.isWaitingCutoff(stage));
+    assert(!api.isWaiting(stage));
+    assert(!api.isWaitingCutoff({ ...stage, cutoffKnown: true }));
+    assert(!api.isWaitingCutoff({ ...stage, done: false }));
+  }
+  assert(!api.isWaitingCutoff({ type: 'Регистрация', done: true, score: '100' }));
+  assert(!api.isWaitingCutoff({ type: 'Отборочный этап', done: true, score: ' ' }));
+  const olympiad = { id: 'example', name: 'Пример', subject: 'Физика', stages: [
+    { type: 'Отборочный этап', done: true, score: '<img src=x onerror=alert(1)>' },
+  ] };
+  api.setRecords([olympiad]);
+  assert(api.renderCutoffs().includes('&lt;img'));
+  assert(!api.renderCutoffs().includes('<img'));
+});
+
+test('scores and received cutoffs survive imports and seed updates', () => {
+  const api = app();
+  const seed = api.SEED.find(o => o.id === 'vp_math');
+  const previous = { ...seed, stages: seed.stages.map(s => ({ ...s, score: '90,5', cutoffKnown: true })) };
+  const updated = api.mergeSeed(previous, { ...seed, v: seed.v + 1 });
+  const imported = api.normalize(updated);
+  assert.equal(imported.stages[0].score, '90,5');
+  assert.equal(imported.stages[0].cutoffKnown, true);
+  assert(!api.isWaitingCutoff(imported.stages[0]));
+  const old = { ...seed, stages: seed.stages.map(({ score, ...stage }) => stage) };
+  assert.equal(api.mergeSeed(old, seed).stages[0].score, '85');
 });

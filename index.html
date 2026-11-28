@@ -42,6 +42,8 @@ main{padding:0 12px 96px}
 .group{margin:14px 4px 6px;font-size:13px;font-weight:600;color:var(--hint);text-transform:uppercase;letter-spacing:.03em}
 .list{background:var(--card);border-radius:14px;overflow:hidden}
 .row{display:flex;align-items:center;gap:10px;padding:11px 12px;width:100%;text-align:left}
+.cutoff-row .title{white-space:normal}
+.cutoff-row .right{max-width:100px;overflow-wrap:anywhere}
 .row+.row{border-top:1px solid color-mix(in srgb,var(--hint) 20%,transparent)}
 .bar{width:4px;align-self:stretch;border-radius:2px;flex:none}
 .grow{flex:1;min-width:0}
@@ -111,6 +113,7 @@ main{padding:0 12px 96px}
   <button class="tab on" data-tab="up">Скоро</button>
   <button class="tab" data-tab="reg">Регистрация<span id="regCount"></span></button>
   <button class="tab" data-tab="waiting">Ожидаем результаты<span id="waitingCount"></span></button>
+  <button class="tab" data-tab="cutoffs">Ожидаем проходных баллов<span id="cutoffCount"></span></button>
   <button class="tab" data-tab="cal">Календарь</button>
   <button class="tab" data-tab="prep">Учёба</button>
   <button class="tab" data-tab="all">Все</button>
@@ -150,7 +153,9 @@ const PREP=()=>olys.filter(isPrep);
 const pendReg=o=>(o.stages||[]).find(s=>s.type==='Регистрация'&&!s.done);
 const isPendReg=s=>s.type==='Регистрация'&&!s.done;
 const hasResult=s=>['Отборочный этап','Региональный этап','Заключительный этап'].includes(s.type);
-const isWaiting=s=>hasResult(s)&&s.done&&!s.resultKnown;
+const hasScore=s=>String(s.score??'').trim()!=='';
+const isWaiting=s=>hasResult(s)&&s.done&&!s.resultKnown&&!hasScore(s);
+const isWaitingCutoff=s=>hasResult(s)&&s.done&&hasScore(s)&&!s.cutoffKnown;
 const LEVELS = {'1':'I уровень','2':'II уровень','3':'III уровень','vsosh':'ВсОШ','0':'Вне перечня'};
 const MON_G = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const MON_N = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -197,12 +202,12 @@ const SEED=[
    note:'Прошёл на заключительный этап. Дату финала следить на сайте и в их Telegram-канале.',
    stages:[{type:'Заключительный этап',name:'очно',date:'',end:'',time:''}]},
   ...[
-    ['vp_math','Математика','Математика',3,'2 тур','2026-11-20','09:00',20,85],
-    ['vp_eco','Экономика','Экономика',4,'2 тур (16-го занят ШВБ — пишу 21-го)','2026-11-21','15:30',21,100],
-    ['vp_eng','Инженерные науки','Физика',3,'2 тур','2026-11-15','15:00',15,80],
+    ['vp_math','Математика','Математика',4,'2 тур','2026-11-20','09:00',20,85],
+    ['vp_eco','Экономика','Экономика',5,'2 тур (16-го занят ШВБ — пишу 21-го)','2026-11-21','15:30',21,100],
+    ['vp_eng','Инженерные науки','Физика',4,'2 тур','2026-11-15','15:00',15,80],
   ].map(([id,prof,subj,v,tour,date,time,writtenDay,score])=>({id,v,name:'Высшая проба — '+prof,subject:subj,level:'',site:'https://olymp.hse.ru/mmo/',
     note:(writtenDay?`2 тур отборочного этапа написан ${writtenDay} ноября 2026. Результат: ${score} баллов. Ждём проходных баллов в финал. `:'Прошёл на 2 тур отборочного этапа (онлайн, время МСК). ')+'Финал очно 5–15 фев 2027, точная дата профиля — в расписании на сайте.',
-    stages:[{type:'Отборочный этап',name:tour+' · '+score+' баллов',date,end:'',time,...(writtenDay?{done:true,resultKnown:true}:{})},
+    stages:[{type:'Отборочный этап',name:tour+' · '+score+' баллов',date,end:'',time,score:String(score),...(writtenDay?{done:true,resultKnown:true}:{})},
       {type:'Заключительный этап',name:'очно, окно 5–15 фев',date:'',end:'',time:''}]})),
   {id:'vern_eco',name:'Олимпиада Вернадского',subject:'Экономика',level:'1',urgent:true,site:'https://vernadsky.info',
    note:'Зарегистрироваться до 8 февраля.',
@@ -271,10 +276,10 @@ const SEED=[
    stages:[{type:'Регистрация',name:'',date:'2026-11-09',end:'2026-11-16',time:'',done:true},
      {type:'Отборочный этап',name:'онлайн',date:'2026-11-17',end:'2026-12-21',time:''},
      {type:'Заключительный этап',name:'январь, Нижний Новгород',date:'',end:'',time:''}]},
-  {id:'internet_phys',v:3,name:'Интернет-олимпиада по физике (СПбГУ/ИТМО)',subject:'Физика',level:'2',site:'https://distolymp.spbu.ru/phys/olymp/barsic1197_distolymp.zip',
+  {id:'internet_phys',v:4,name:'Интернет-олимпиада по физике (СПбГУ/ИТМО)',subject:'Физика',level:'2',site:'https://distolymp.spbu.ru/phys/olymp/barsic1197_distolymp.zip',
    note:'Первый тур написан 27 ноября 2026: 86 баллов. Ждём проходного балла в финал после второго тура. Оба тура под ОДНИМ логином, баллы суммируются. Задания на моделях — только в BARSIC (Windows 10/11): скачать архив 11.97 (ссылка «Сайт»; запасной — 11.91 или BarsicLaz_v4), распаковать, запустить barsic.exe и зайти на сайт олимпиады из его окна. Остальные задания — из любого браузера. Заранее прорешать тренировочные задания 10–11 кл. Финал 13 марта очно.',
    stages:[{type:'Регистрация',name:'',date:'2026-11-09',end:'',time:'',done:true},
-     {type:'Отборочный этап',name:'1 тур онлайн · 86 баллов',date:'2026-11-22',end:'2026-11-28',time:'',done:true,resultKnown:true},
+     {type:'Отборочный этап',name:'1 тур онлайн · 86 баллов',score:'86',date:'2026-11-22',end:'2026-11-28',time:'',done:true,resultKnown:true},
      {type:'Отборочный этап',name:'2 тур онлайн',date:'2027-01-17',end:'2027-01-23',time:''},
      {type:'Заключительный этап',name:'очно',date:'2027-03-13',end:'',time:''}]},
   {id:'kurchatov_phys',name:'Курчатов — физика',subject:'Физика',level:'2',site:'https://www.ucheba.ru/for-abiturients/olympiads/104',
@@ -332,7 +337,7 @@ const SEED=[
    note:'Расписание обещают в январе 2027. Отбор онлайн, финал очно на площадках вузов.',
    stages:[{type:'Отборочный этап',name:'онлайн',date:'',end:'',time:''},
      {type:'Заключительный этап',name:'очно',date:'',end:'',time:''}]},
-  {id:'zvezda_tech',v:2,name:'Звезда — Техника и технологии',subject:'Физика',level:'1',urgent:true,
+  {id:'zvezda_tech',v:3,name:'Звезда — Техника и технологии',subject:'Физика',level:'1',urgent:true,
     site:'https://zvportal.susu.ru',
     note:'Интернет-отбор написан по семи профилям. Баллы указаны у каждого профиля. Официальный допуск к финалу пока уточняется.',
     stages:[{type:'Регистрация',name:'личный кабинет',date:'2026-11-09',end:'2026-12-01',time:'',done:true},
@@ -344,13 +349,13 @@ const SEED=[
         ['Авиационная и ракетно-космическая техника','75'],
         ['Техника и технологии строительства','100'],
         ['Мехатроника и робототехника','100']
-      ].map(([profile,score])=>({type:'Отборочный этап',name:profile+' · '+score+'/100',date:'2026-11-09',end:'2026-12-09',time:'',done:true,resultKnown:true})),
+      ].map(([profile,score])=>({type:'Отборочный этап',name:profile+' · '+score+'/100',score:score+'/100',date:'2026-11-09',end:'2026-12-09',time:'',done:true,resultKnown:true})),
       {type:'Заключительный этап',name:'очно',date:'',end:'',time:''}]},
-  {id:'zvezda_nat',v:4,name:'Звезда — Естественные науки (физика)',subject:'Физика',level:'2',urgent:true,
+  {id:'zvezda_nat',v:5,name:'Звезда — Естественные науки (физика)',subject:'Физика',level:'2',urgent:true,
     site:'https://zvportal.susu.ru',
     note:'Интернет-тур отбора написан. Результат: 100/100. Даты финала пока не опубликованы.',
     stages:[{type:'Регистрация',name:'личный кабинет',date:'2026-11-09',end:'2026-12-01',time:'',done:true},
-      {type:'Отборочный этап',name:'интернет-тур',date:'2026-11-09',end:'2026-12-09',time:'',done:true,resultKnown:true},
+      {type:'Отборочный этап',name:'интернет-тур',date:'2026-11-09',end:'2026-12-09',time:'',done:true,resultKnown:true,score:'100/100'},
       {type:'Заключительный этап',name:'очно',date:'',end:'',time:''}]},
   {id:'ranepa_eco',v:3,name:'Олимпиада РАНХиГС — экономика',subject:'Экономика',level:'3',urgent:false,site:'https://ucheba.ru/for-abiturients/olympiads/12',
    note:'Отбор выполнен (подтверждено 17 ноября 2026). Ждать результатов. Финал очно янв–фев, есть площадка в Нижнем Новгороде; дату уточнить.',
@@ -449,7 +454,7 @@ function mergeSeed(o,s,previousVersion=Infinity){
   const reset=REGISTRATION_RESETS[s.id];
   const resetRegistration=reset&&previousVersion<reset&&(s.v||1)>=reset;
   const key=x=>x.type+'|'+(x.name||'');
-  n.stages=n.stages.map(st=>{const m=(o.stages||[]).find(u=>key(u)===key(st));return {...st,done:resetRegistration&&st.type==='Регистрация'?false:!!(st.done||(m&&m.done)),resultKnown:!!(st.resultKnown||(m&&m.resultKnown))}});
+  n.stages=n.stages.map(st=>{const m=(o.stages||[]).find(u=>key(u)===key(st));return {...st,done:resetRegistration&&st.type==='Регистрация'?false:!!(st.done||(m&&m.done)),resultKnown:!!(st.resultKnown||(m&&m.resultKnown)),score:String(m&&Object.hasOwn(m,'score')?m.score??'':st.score??'').trim().slice(0,40),cutoffKnown:!!(st.cutoffKnown||(m&&m.cutoffKnown))}});
   for(const u of (o.stages||[])) if(u.u) n.stages.push(u);
   return n;
 }
@@ -538,7 +543,7 @@ function normalize(o){
     cred:o.cred&&o.cred.iv&&o.cred.ct?{iv:String(o.cred.iv),ct:String(o.cred.ct)}:null,
     ...(o.kind==='prep'?{kind:'prep'}:{}),
     stages:(o.stages||[]).map(s=>({type:(o.kind==='prep'?PREP_TYPES:STAGE_TYPES).includes(s.type)?s.type:'Другое',name:s.name||'',
-      date:/^\d{4}-\d{2}-\d{2}$/.test(s.date||'')?s.date:'',end:/^\d{4}-\d{2}-\d{2}$/.test(s.end||'')?s.end:'',time:s.time||'',done:!!s.done,...(s.resultKnown?{resultKnown:true}:{}),...(s.u?{u:true}:{}),...(s.rep==='w'||s.rep==='d'?{rep:s.rep}:{})}))};
+      date:/^\d{4}-\d{2}-\d{2}$/.test(s.date||'')?s.date:'',end:/^\d{4}-\d{2}-\d{2}$/.test(s.end||'')?s.end:'',time:s.time||'',done:!!s.done,...(s.score!==undefined?{score:String(s.score??'').trim().slice(0,40)}:{}),...(s.cutoffKnown?{cutoffKnown:true}:{}),...(s.resultKnown?{resultKnown:true}:{}),...(s.u?{u:true}:{}),...(s.rep==='w'||s.rep==='d'?{rep:s.rep}:{})}))};
 }
 function doImport(text){
   let data; try{data=JSON.parse(text.trim())}catch(e){haptic('error');toast('Не получилось прочитать текст');return false}
@@ -710,13 +715,25 @@ function renderWaiting(){
   const pending=OLY().flatMap(o=>(o.stages||[]).filter(isWaiting).map(s=>({o,s})));
   pending.sort((a,b)=>(b.s.end||b.s.date||'').localeCompare(a.s.end||a.s.date||''));
   if(!pending.length) return `<div class="empty"><b>Пока ничего не ждём</b>Написал этап — отметь «Сделано» в его карточке. Он появится здесь до получения результата.</div>`;
-  return `<div class="sub" style="margin:4px 4px 8px">Когда узнаешь результат, открой карточку и отметь «Результат получен» у написанного этапа.</div>
+  return `<div class="sub" style="margin:4px 4px 8px">Когда появятся баллы, укажи их в карточке этапа — он перейдёт в ожидание проходных. Если итог уже известен, отметь «Результат получен».</div>
     <div class="list">${pending.map(({o,s})=>`<button class="row" data-open="${esc(o.id)}">
       <span class="bar" style="background:${color(o)}"></span>
       <span class="grow"><div class="title">${esc(o.name)}</div>
         <div class="sub">${esc(o.subject)} · ${stageLabel(s)}</div>
         ${s.date?`<div class="sub">Срок этапа: ${fmtRange(s.date,s.end)}</div>`:''}</span>
       <span class="right"><span class="badge b-later">Ждём</span></span></button>`).join('')}</div>`;
+}
+
+function renderCutoffs(){
+  const pending=OLY().flatMap(o=>(o.stages||[]).filter(isWaitingCutoff).map(s=>({o,s})));
+  pending.sort((a,b)=>a.o.name.localeCompare(b.o.name,'ru')||(b.s.end||b.s.date||'').localeCompare(a.s.end||a.s.date||''));
+  if(!pending.length) return `<div class="empty"><b>Проходных баллов пока не ждём</b>Укажи свои баллы в карточке написанного этапа — он появится здесь.</div>`;
+  return `<div class="sub" style="margin:4px 4px 8px">Баллы уже есть, ждём проходной или официальный допуск. Когда он появится, отметь в карточке «Проходной балл или допуск известен».</div>
+    <div class="list">${pending.map(({o,s})=>`<button class="row cutoff-row" data-open="${esc(o.id)}">
+      <span class="bar" style="background:${color(o)}"></span>
+      <span class="grow"><div class="title">${esc(o.name)}</div>
+        <div class="sub">${esc(o.subject)} · ${stageLabel({...s,name:(s.name||'').replace(/\s*·\s*[\d.,]+(?:\/[\d.,]+|\s+баллов)$/u,'')})}</div></span>
+      <span class="right"><b>${esc(s.score)}</b><div class="sub">баллы</div></span></button>`).join('')}</div>`;
 }
 
 function renderPrep(){
@@ -742,7 +759,9 @@ function renderPrep(){
 function render(){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===state.tab));
   const main=document.getElementById('main');
-  main.innerHTML = state.tab==='up'?renderUp():state.tab==='reg'?renderReg():state.tab==='waiting'?renderWaiting():state.tab==='cal'?renderCal():state.tab==='prep'?renderPrep():renderAll();
+  main.innerHTML = state.tab==='up'?renderUp():state.tab==='reg'?renderReg():state.tab==='waiting'?renderWaiting():state.tab==='cutoffs'?renderCutoffs():state.tab==='cal'?renderCal():state.tab==='prep'?renderPrep():renderAll();
+  const cutoffs=OLY().reduce((n,o)=>n+(o.stages||[]).filter(isWaitingCutoff).length,0);
+  document.getElementById('cutoffCount').innerHTML=cutoffs?`<span class="cnt">${cutoffs}</span>`:'';
   const waiting=OLY().reduce((n,o)=>n+(o.stages||[]).filter(isWaiting).length,0);
   document.getElementById('waitingCount').innerHTML=waiting?`<span class="cnt">${waiting}</span>`:'';
   const n=OLY().filter(pendReg).length;document.getElementById('regCount').innerHTML=n?`<span class="cnt">${n}</span>`:'';
@@ -775,8 +794,12 @@ function renderEditor(){
         <label style="display:flex;align-items:center;gap:6px;flex:none;font-size:14px;color:var(--hint)">
           <input type="checkbox" data-i="${i}" data-f="done" ${s.done?'checked':''} style="width:20px;height:20px;accent-color:#22c55e">Сделано</label>
         <button class="del" data-delstage="${i}" aria-label="Удалить этап">✕</button></div>
-      ${!P&&hasResult(s)?`<label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px;color:var(--hint)">
-        <input type="checkbox" data-i="${i}" data-f="resultKnown" ${s.resultKnown?'checked':''} ${!s.done?'disabled':''} style="width:20px;height:20px;accent-color:#22c55e">Результат получен</label>`:''}
+      ${!P&&hasResult(s)?`<div class="field"><label>Твои баллы</label>
+        <input data-i="${i}" data-f="score" inputmode="decimal" maxlength="40" placeholder="Например, 85 или 92,86/100" value="${esc(s.score??'')}" ${!s.done?'disabled':''}></div>
+      <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px;color:var(--hint)">
+        <input type="checkbox" data-i="${i}" data-f="resultKnown" ${s.resultKnown||hasScore(s)?'checked':''} ${!s.done||hasScore(s)?'disabled':''} style="width:20px;height:20px;accent-color:#22c55e">Результат получен</label>
+      <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px;color:var(--hint)">
+        <input type="checkbox" data-i="${i}" data-f="cutoffKnown" ${s.cutoffKnown?'checked':''} ${!s.done||!hasScore(s)?'disabled':''} style="width:20px;height:20px;accent-color:#22c55e">Проходной балл или допуск известен</label>`:''}
       <div class="field"><input data-i="${i}" data-f="name" placeholder="Уточнение (необяз.), напр. «онлайн-тур»" value="${esc(s.name)}"></div>
       <div class="two"><div class="field"><label>Дата (пусто = уточняется)</label><input type="date" data-i="${i}" data-f="date" value="${esc(s.date)}"></div>
         <div class="field"><label>${s.rep?'Повторять до':'До (если несколько дней)'}</label><input type="date" data-i="${i}" data-f="end" value="${esc(s.end)}"></div></div>
@@ -820,7 +843,18 @@ document.getElementById('editor').addEventListener('input',e=>{
   const el=e.target, f=el.dataset.f; if(!f||!draft) return;
   const v=el.type==='checkbox'?el.checked:el.value;
   if(el.dataset.i!==undefined) draft.stages[+el.dataset.i][f]=v; else draft[f]=v;
-  if(f==='done'&&!v&&el.dataset.i!==undefined) draft.stages[+el.dataset.i].resultKnown=false;
+  if(el.dataset.i!==undefined){
+    const stage=draft.stages[+el.dataset.i];
+    if(f==='score'){
+      stage.resultKnown=hasScore(stage);
+      if(!hasScore(stage)) stage.cutoffKnown=false;
+      const result=document.querySelector(`#editor [data-i="${el.dataset.i}"][data-f="resultKnown"]`);
+      const cutoff=document.querySelector(`#editor [data-i="${el.dataset.i}"][data-f="cutoffKnown"]`);
+      if(result){result.checked=stage.resultKnown;result.disabled=!stage.done||hasScore(stage)}
+      if(cutoff){cutoff.checked=!!stage.cutoffKnown;cutoff.disabled=!stage.done||!hasScore(stage)}
+    }
+    if(f==='done'&&!v){stage.resultKnown=false;stage.cutoffKnown=false}
+  }
   if(['rep','done','type'].includes(f)) renderEditor();
 });
 document.getElementById('editor').addEventListener('click',async e=>{
