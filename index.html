@@ -385,14 +385,6 @@ const SEED=[
     note:'III уровень: задания проще, отбор онлайн. В МФТИ не засчитают, в других вузах — может дать 100 баллов.',
     stages:[{type:'Отборочный этап',name:d?'онлайн — сдать до':'онлайн, дек–янв',date:d,end:'',time:''},
       {type:'Заключительный этап',name:'',date:'',end:'',time:''}]})),
-  {id:'shvb_eng',v:2,name:'Шаг в будущее — инженерное дело',subject:'Физика',level:'2',urgent:true,site:'https://olimpiada.ru/activity/170',
-   note:'Зарегистрирован. Защита научно-исследовательской работы + академическое соревнование по выбранному предмету. До 1 дек — добавить секцию, тему и информацию о руководителе. До 10 янв — заполнить аннотацию и загрузить видеовизитку.',
-   stages:[{type:'Регистрация',name:'',date:'2026-11-09',end:'',time:'',done:true},
-     {type:'Другое',name:'Секция, тема, руководитель — сдать до',date:'2026-12-01',end:'',time:''},
-     {type:'Другое',name:'Аннотация + видеовизитка — сдать до',date:'2027-01-10',end:'',time:''},
-     {type:'Отборочный этап',name:'академическое, онлайн',date:'2026-10-23',end:'2026-12-07',time:''},
-     {type:'Отборочный этап',name:'предзащита научной работы',date:'',end:'',time:''},
-     {type:'Заключительный этап',name:'',date:'',end:'',time:''}]},
   {id:'nto',v:3,name:'НТО — 3 профиля',subject:'Физика',level:'2',urgent:true,site:'https://ntcontest.ru',
    note:'Личный срок: завершить все задания по всем трём профилям до 28 ноября 2026. 1 этап пройден, 2 (командный) этап начался 10 ноября. Ранее в календаре указаны сроки организаторов 7 декабря (ручная проверка) / 11 декабря (автопроверка) — проверить по своим профилям. Уровень у профилей II–III.',
    stages:[{type:'Отборочный этап',name:'1 этап',date:'2026-11-03',end:'',time:'',done:true,resultKnown:true},
@@ -442,7 +434,7 @@ const SEED=[
    снятый 🔥, логин/пароль и добавленные тобой этапы сохраняются. */
 // Explicit corrections apply once; later registrations marked by the user stay complete.
 const REGISTRATION_RESETS={hope_math:2,hope_phys:3};
-const REMOVED=['spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math'];
+const REMOVED=['spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng'];
 async function getKV(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}
   if(useCS){try{const c=await csCall('getItem',k);if(c)v=c}catch(e){}}return v}
 function setKV(k,v){try{localStorage.setItem(k,v)}catch(e){} if(useCS)csCall('setItem',k,v).catch(()=>{})}
