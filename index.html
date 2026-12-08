@@ -616,32 +616,46 @@ function groupRows(up,t){
 function renderUp(){
   const O=OLY();
   if(!O.length) return emptyState();
-  const t=today(), ev=events(O).filter(e=>!isPendReg(e.s)), lim=addDays(t,14);
-  const up=ev.filter(e=>e.end>=t&&!e.s.done&&(!e.occ||e.start<=(e.daily?addDays(t,1):lim))), past=ev.filter(e=>!e.occ&&(e.end<t||e.s.done)).reverse();
+  const t=today(), lim=addDays(t,14);
+  const urg=[];
+  for(const o of O){
+    const stages=o.stages||[];
+    const qualifiers=stages.filter(s=>s.type==='Отборочный этап');
+    const pending=qualifiers.filter(s=>!s.done&&(!(s.end||s.date)||(s.end||s.date)>=t));
+    const registration=stages.find(s=>isPendReg(s)&&(!s.end||s.end>=t));
+    if(registration&&(pending.length||!qualifiers.length)){
+      urg.push({o,s:registration,due:registration.end||''});
+    }else if(pending.length){
+      pending.sort((a,b)=>(a.end||a.date||'9999').localeCompare(b.end||b.date||'9999'));
+      const s=pending[0];
+      urg.push({o,s,due:s.end||s.date||''});
+    }
+  }
+  urg.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  const urgentStages=new Set(urg.map(e=>e.s));
+  const ev=events(O).filter(e=>!isPendReg(e.s));
+  const up=ev.filter(e=>e.end>=t&&!e.s.done&&!urgentStages.has(e.s)&&(!e.occ||e.start<=(e.daily?addDays(t,1):lim))), past=ev.filter(e=>!e.occ&&(e.end<t||e.s.done)).reverse();
   const groups=[['Сейчас',[]],['Завтра',[]],['Ближайшая неделя',[]],['Ближайший месяц',[]],['Позже',[]]];
   for(const e of up){
     const n=e.start<=t?0:diffDays(t,e.start);
     groups[n===0?0:n===1?1:n<=7?2:n<=31?3:4][1].push(e);
   }
   let h='';
-  const dl=o=>{const s=(o.stages||[]).filter(s=>s.date&&!s.done&&(s.end||s.date)>=t).sort((a,b)=>(a.end||a.date).localeCompare(b.end||b.date))[0];return s?(s.end||s.date):'9999'};
-  const urg=O.filter(o=>o.urgent&&!pendReg(o)).sort((a,b)=>dl(a).localeCompare(dl(b)));
-  if(urg.length) h+=`<div class="group" style="color:#ef4444">🔥 Срочно</div><div class="list">${urg.map(o=>{
-    const s=(o.stages||[]).filter(s=>s.date&&!s.done&&(s.end||s.date)>=t).sort((a,b)=>(a.end||a.date).localeCompare(b.end||b.date))[0];
-    const countdown=urgentCountdown(s);
-    const u=(o.stages||[]).find(s=>!s.date&&!s.done);
-    const right=s?(s.end&&s.end!==s.date&&s.date<=t?'до '+fmt(s.end):fmtRange(s.date,s.end)):'дата уточняется';
+  if(urg.length) h+=`<div class="group" style="color:#ef4444">🔥 Срочно</div><div class="list">${urg.map(({o,s,due})=>{
+    const opens=!due&&s.type==='Регистрация'&&s.date>t?s.date:'';
+    const countdown=due?urgentCountdown(s):opens?{txt:'ещё не открыта',cls:'b-soon'}:urgentCountdown();
+    const right=due?(s.end||!s.date?'до '+fmt(due):fmt(s.date)):opens?'с '+fmt(opens):'дата уточняется';
     return `<button class="row" data-open="${o.id}"><span class="bar" style="background:#ef4444"></span>
-      <span class="grow"><div class="title">${esc(o.name)}</div><div class="sub">${s?stageLabel(s):u?stageLabel(u):''}</div></span>
+      <span class="grow"><div class="title">${esc(o.name)}</div><div class="sub">${stageLabel(s)}</div></span>
       <span class="right">${right}<br><span class="badge ${countdown.cls}">${countdown.txt}</span></span></button>`}).join('')}</div>`;
   for(const [name,list] of groups) if(list.length) h+=`<div class="group">${name}</div><div class="list">${list.map(eventRow).join('')}</div>`;
   const tbd=[];
-  for(const o of O) for(const s of (o.stages||[])) if(!s.date&&!s.done&&!isPendReg(s)) tbd.push({o,s});
+  for(const o of O) for(const s of (o.stages||[])) if(!s.date&&!s.done&&!isPendReg(s)&&!urgentStages.has(s)) tbd.push({o,s});
   if(tbd.length) h+=`<div class="group">Дата уточняется</div><div class="list">${tbd.map(e=>`<button class="row" data-open="${e.o.id}">
     <span class="bar" style="background:${color(e.o)}"></span>
     <span class="grow"><div class="title">${esc(e.o.name)}</div><div class="sub">${stageLabel(e.s)}</div></span>
     <span class="right"><span class="badge b-later">уточняется</span></span></button>`).join('')}</div>`;
-  if(!up.length&&!tbd.length) h+=`<div class="empty"><b>Ближайших этапов нет</b>Добавь даты к олимпиадам.</div>`;
+  if(!up.length&&!tbd.length&&!urg.length) h+=`<div class="empty"><b>Ближайших этапов нет</b>Добавь даты к олимпиадам.</div>`;
   if(past.length){
     h+=`<button class="link" id="togglePast">${state.showPast?'Скрыть прошедшие':'Прошедшие и сделанные ('+past.length+')'}</button>`;
     if(state.showPast) h+=`<div class="list">${past.map(eventRow).join('')}</div>`;
