@@ -214,10 +214,10 @@ const SEED=[
    stages:[{type:'Регистрация',name:'',date:'2026-11-08',end:'2027-02-08',time:''},
      {type:'Отборочный этап',name:'',date:'2027-02-28',end:'',time:''},
      {type:'Заключительный этап',name:'',date:'2027-04-03',end:'',time:''}]},
-  {id:'mission_eco',v:3,name:'Миссия выполнима (Финуниверситет)',subject:'Экономика',level:'',urgent:true,
-   site:'https://www.fa.ru/for-applicants/olympiads/mission/',note:'Онлайн-отбор по экономике написан 5 декабря 2026. Результат 97/100. Ждём проходных баллов.',
+  {id:'mission_eco',v:4,name:'Миссия выполнима (Финуниверситет)',subject:'Экономика',level:'',urgent:true,
+   site:'https://www.fa.ru/for-applicants/olympiads/mission/',note:'Онлайн-отбор по экономике написан 5 декабря 2026. Результат 97/100. Прошёл на заключительный этап; проходной балл 93 (сообщение 11 декабря). Дата финала уточняется.',
    stages:[{type:'Регистрация',name:'',date:'2026-09-14',end:'2026-11-30',time:'',done:true},
-     {type:'Отборочный этап',name:'заочно · 97/100',date:'2026-12-05',end:'2026-12-06',time:'',done:true,resultKnown:true,score:'97/100'},
+     {type:'Отборочный этап',name:'заочно · 97/100',date:'2026-12-05',end:'2026-12-06',time:'',done:true,resultKnown:true,score:'97/100',cutoffKnown:true},
      {type:'Заключительный этап',name:'',date:'',end:'',time:''}]},
   {id:'mosh_eco',v:4,name:'МОШ по экономике',subject:'Экономика',level:'3',urgent:true,site:'https://olimpiada.ru/activity/110',
    note:'Отбор по экономике написан 8 декабря 2026. Ждём результатов.',
@@ -253,22 +253,22 @@ const SEED=[
    site:'https://olymp.bmstu.ru',
    note:'Отбор написан 16 ноября 2026. Результат: 38 баллов. Ждём проходных баллов. Площадка: АНОО «Школа №800», Нижний Новгород.',
    stages:[{type:'Отборочный этап',name:'очно, Школа №800',date:'2026-11-16',end:'',time:'10:00',done:true,resultKnown:true,score:'38'}]},
-  {id:'bibn_rus',v:3,name:'Будущие исследователи — будущее науки (Би-Бн)',subject:'Русский язык',level:'3',urgent:true,
+  {id:'bibn_rus',v:4,name:'Будущие исследователи — будущее науки (Би-Бн)',subject:'Русский язык',level:'3',urgent:true,
    site:'https://bibn.unn.ru/reg/',
-   note:'Очный отбор по русскому языку написан 28 ноября 2026. Ждём результатов. Финал 24 января, очно.',
+   note:'Очный отбор по русскому языку написан 28 ноября 2026. Прошёл в финал — подтверждено 14 декабря. Финал 24 января, очно.',
    stages:[{type:'Регистрация',name:'+ согласие от родителей',date:'2026-11-09',end:'2026-11-27',time:'',done:true},
-     {type:'Отборочный этап',name:'очно',date:'2026-11-28',end:'',time:'',done:true},
+     {type:'Отборочный этап',name:'очно',date:'2026-11-28',end:'',time:'',done:true,resultKnown:true,cutoffKnown:true},
      {type:'Заключительный этап',name:'очно',date:'2027-01-24',end:'',time:''}]},
   ...[['izum_math','Математика','Математика','3'],['izum_phys','Физика','Физика',''],['izum_eng','Инженерные науки','Физика','']]
     .map(([id,prof,subj,lv])=>({id,name:'Изумруд (УрФУ) — '+prof,subject:subj,level:lv,site:'https://izumrud.urfu.ru',
       note:'Отбор онлайн-тестом, сдать до 19 января. Финал очно 31 янв – 2 фев — площадку уточнить на сайте.',
       stages:[{type:'Отборочный этап',name:'онлайн — сдать до',date:'2027-01-19',end:'',time:''},
         {type:'Заключительный этап',name:'очно',date:'2027-01-31',end:'2027-02-02',time:''}]})),
-  ...[['rosatom_phys','Физика'],['rosatom_math','Математика']].map(([p,s])=>({id:p,v:2,name:'Росатом — '+s,subject:s,level:'1',
+  ...[['rosatom_phys','Физика'],['rosatom_math','Математика']].map(([p,s])=>({id:p,v:p==='rosatom_math'?3:2,name:'Росатом — '+s,subject:s,level:p==='rosatom_math'?'2':'1',
     site:'https://olymp.mephi.ru/rosatom/about',
-    note:'Зарегистрирован. Туры отбора независимые: можно писать несколько, засчитывается ЛУЧШИЙ. Интернет-тур 17 ноя – 21 дек; очный тур 28 ноя — площадку уточнить на olymp.mephi.ru. Даёт БВИ в МФТИ (победителям) и МИФИ.',
+    note:(p==='rosatom_math'?'Отбор по математике написан — подтверждено 14 декабря. Ждём результатов. ':'')+'Зарегистрирован. Туры отбора независимые: можно писать несколько, засчитывается ЛУЧШИЙ. Интернет-тур 17 ноя – 21 дек; очный тур 28 ноя — площадку уточнить на olymp.mephi.ru. Даёт БВИ в МФТИ (победителям) и МИФИ.',
     stages:[{type:'Регистрация',name:'',date:'2026-11-09',end:'',time:'',done:true},
-      {type:'Отборочный этап',name:'интернет-тур',date:'2026-11-17',end:'2026-12-21',time:''},
+      {type:'Отборочный этап',name:'интернет-тур',date:p==='rosatom_math'?'2026-12-10':'2026-11-17',end:p==='rosatom_math'?'2026-12-25':'2026-12-21',time:'',...(p==='rosatom_math'?{done:true}:{})},
       {type:'Отборочный этап',name:'очный тур (по желанию)',date:'2026-11-28',end:'',time:''},
       {type:'Заключительный этап',name:'',date:'',end:'',time:''}]})),
   {id:'ingeneer_phys',v:2,name:'Инженерная олимпиада школьников',subject:'Физика',level:'1',urgent:true,site:'https://www.ucheba.ru/for-abiturients/olympiads/5',
@@ -286,9 +286,9 @@ const SEED=[
    note:'Онлайн-отбор примерно февраль–март 2027 — проверить даты ближе к зиме. Даёт БВИ в МФТИ (победителям).',
    stages:[{type:'Отборочный этап',name:'онлайн, ~фев–март',date:'',end:'',time:''},
      {type:'Заключительный этап',name:'',date:'',end:'',time:''}]},
-  {id:'pvg_phys',name:'Покори Воробьёвы горы! — физика',subject:'Физика',level:'1',site:'https://olimpiada.ru/activity/166',
-   note:'Регистрация с 1 декабря (уточнить в новостях). Отбор онлайн в личном кабинете. Финал очно в МГУ и регионах. Важна для МИФИ.',
-   stages:[{type:'Регистрация',name:'открывается',date:'2026-12-01',end:'',time:''},
+  {id:'pvg_phys',v:2,name:'Покори Воробьёвы горы! — физика',subject:'Физика',level:'1',site:'https://olimpiada.ru/activity/166',
+   note:'Зарегистрировался по физике — подтверждено 14 декабря. Выполнение отбора пока не подтверждено. Отбор онлайн в личном кабинете. Финал очно в МГУ и регионах.',
+   stages:[{type:'Регистрация',name:'открывается',date:'2026-12-01',end:'',time:'',done:true},
      {type:'Отборочный этап',name:'онлайн',date:'',end:'',time:''},
      {type:'Заключительный этап',name:'очно',date:'',end:'',time:''}]},
   {id:'spbu_phys',v:3,name:'Олимпиада СПбГУ — физика',subject:'Физика',level:'2',urgent:true,site:'https://olympiada.spbu.ru/',
@@ -391,10 +391,10 @@ const SEED=[
      {type:'Другое',name:'Формирование команд + старт 2 этапа',date:'2026-11-10',end:'',time:'12:00'},
      {type:'Отборочный этап',name:'2 этап, командный',date:'2026-11-10',end:'2026-11-28',time:''},
      {type:'Заключительный этап',name:'',date:'',end:'',time:''}]},
-  {id:'prod',v:2,name:'Международная олимпиада PROD',subject:'Информатика',level:'',site:'https://prodcontest.com/',
-   note:'Первый отборочный этап написан 6 декабря 2026. Ждём результатов. Материалы для подготовки: https://prodcontest.com/#materials',
+  {id:'prod',v:3,name:'Международная олимпиада PROD',subject:'Информатика',level:'',site:'https://prodcontest.com/',
+   note:'Первый отборочный этап написан 6 декабря 2026. Результат 100/100 — подтверждён 11 декабря. Допуск в следующий этап пока не сообщён. Материалы для подготовки: https://prodcontest.com/#materials',
    stages:[{type:'Регистрация',name:'',date:'',end:'',time:'',done:true},
-     {type:'Отборочный этап',name:'1 этап, 120 минут',date:'2026-12-04',end:'2026-12-07',time:'',done:true}]},
+     {type:'Отборочный этап',name:'1 этап, 120 минут',date:'2026-12-04',end:'2026-12-07',time:'',done:true,resultKnown:true,score:'100/100'}]},
   {id:'itmo_open_math',name:'Открытая олимпиада школьников (ИТМО) — математика',subject:'Математика',level:'3',site:'https://olymp.itmo.ru',
    note:'В списке МФТИ на 100 баллов (профиль уточнят до 20 янв). Для 10–11 кл — один дистанционный отборочный тур, ожидается в декабре; расписание пока не опубликовано — следить на olymp.itmo.ru. Финал очно.',
    stages:[{type:'Регистрация',name:'на olymp.itmo.ru',date:'',end:'',time:''},
@@ -416,9 +416,9 @@ const SEED=[
    site:'',
    note:'Очно: НИУ ВШЭ — Нижний Новгород, ул. Костина, д. 2. Начало в 9:30 — прийти заранее, взять паспорт.',
    stages:[{type:'Другое',name:'очно, ул. Костина, 2',date:'2026-11-14',end:'',time:'09:30'}]},
-  {id:'vsosh_math',v:2,name:'ВсОШ — математика',subject:'Математика',level:'vsosh',site:'',
-   note:'Муниципальный этап по математике написан 8 декабря 2026. Ждём результатов.',
-   stages:[{type:'Другое',name:'Муниципальный этап',date:'2026-12-08',end:'',time:'',done:true},
+  {id:'vsosh_math',v:3,name:'ВсОШ — математика',subject:'Математика',level:'vsosh',site:'',
+   note:'Муниципальный этап по математике написан 8 декабря 2026. Результат 13/35 — сообщён 11 декабря. Ждём проходного балла; допуск на регион пока не подтверждён.',
+   stages:[{type:'Другое',name:'Муниципальный этап',date:'2026-12-08',end:'',time:'',done:true,resultKnown:true,score:'13/35'},
      {type:'Региональный этап',name:'',date:'',end:'',time:''}]},
   {id:'vsosh_ai',name:'ВсОШ — искусственный интеллект',subject:'Информатика',level:'vsosh',site:'',
    note:'Муниципальный этап по искусственному интеллекту написан 9 декабря 2026. Ждём результатов.',
@@ -438,6 +438,8 @@ const SEED=[
    снятый 🔥, логин/пароль и добавленные тобой этапы сохраняются. */
 // Explicit corrections apply once; later registrations marked by the user stay complete.
 const REGISTRATION_RESETS={hope_math:2,hope_phys:3};
+// Apply newly reported scores once, including when a stored stage has an empty score.
+const RESULT_UPDATES={prod:3,vsosh_math:3};
 const REMOVED=['spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng'];
 async function getKV(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}
   if(useCS){try{const c=await csCall('getItem',k);if(c)v=c}catch(e){}}return v}
@@ -448,8 +450,10 @@ function mergeSeed(o,s,previousVersion=Infinity){
   n.urgent=s.urgent?!!o.urgent:false;
   const reset=REGISTRATION_RESETS[s.id];
   const resetRegistration=reset&&previousVersion<reset&&(s.v||1)>=reset;
+  const resultVersion=RESULT_UPDATES[s.id];
+  const applyReportedScore=resultVersion&&previousVersion<resultVersion&&(s.v||1)>=resultVersion;
   const key=x=>x.type+'|'+(x.name||'');
-  n.stages=n.stages.map(st=>{const m=(o.stages||[]).find(u=>key(u)===key(st));return {...st,done:resetRegistration&&st.type==='Регистрация'?false:!!(st.done||(m&&m.done)),resultKnown:!!(st.resultKnown||(m&&m.resultKnown)),score:String(m&&Object.hasOwn(m,'score')?m.score??'':st.score??'').trim().slice(0,40),cutoffKnown:!!(st.cutoffKnown||(m&&m.cutoffKnown))}});
+  n.stages=n.stages.map(st=>{const m=(o.stages||[]).find(u=>key(u)===key(st));return {...st,done:resetRegistration&&st.type==='Регистрация'?false:!!(st.done||(m&&m.done)),resultKnown:!!(st.resultKnown||(m&&m.resultKnown)),score:String(applyReportedScore&&String(st.score??'').trim()!==''?st.score:m&&Object.hasOwn(m,'score')?m.score??'':st.score??'').trim().slice(0,40),cutoffKnown:!!(st.cutoffKnown||(m&&m.cutoffKnown))}});
   for(const u of (o.stages||[])) if(u.u) n.stages.push(u);
   return n;
 }
