@@ -18,10 +18,18 @@ function app() {
 
 test('waiting list contains written stages with unknown results, including unknown dates', () => {
   const api = app();
-  api.setRecords(api.SEED);
+  // Keep rendering fixtures independent of the participant's changing results.
+  const record = (id, stage) => ({ id, name: id, subject: 'Физика', stages: [{ type: 'Отборочный этап', ...stage }] });
+  api.setRecords([
+    record('written_unknown_date', { done: true, date: '' }),
+    record('written_known_date', { done: true, date: '2026-12-01' }),
+    record('pending', { done: false }),
+    record('received', { done: true, resultKnown: true }),
+    record('score_known', { done: true, score: '85' }),
+  ]);
   const html = api.renderWaiting();
-  for (const id of ['ranepa_eco', 'shvb_math', 'phystech_eng', 'lomo_mechanics']) assert(html.includes(`data-open="${id}"`));
-  for (const id of ['mosh_phys', 'nto', 'mosh_eco', 'vp_math', 'vp_eco', 'vp_eng']) assert(!html.includes(`data-open="${id}"`));
+  for (const id of ['written_unknown_date', 'written_known_date']) assert(html.includes(`data-open="${id}"`));
+  for (const id of ['pending', 'received', 'score_known']) assert(!html.includes(`data-open="${id}"`));
   assert(api.isWaiting({ type: 'Отборочный этап', done: true, date: '' }));
   assert(!api.isWaiting({ type: 'Регистрация', done: true }));
   assert(!api.isWaiting({ type: 'Отборочный этап', done: false }));
@@ -80,7 +88,9 @@ test('incorrect energy registrations reset once; later user registration survive
 
 test('known scores without cutoffs appear separately from unknown results', () => {
   const api = app();
-  api.setRecords(api.SEED);
+  // Unrelated new scores must not change this rendering regression.
+  const ids = ['vp_math', 'vp_eco', 'vp_eng', 'internet_phys', 'zvezda_tech', 'zvezda_nat', 'mosh_phys', 'nto', 'ranepa_eco'];
+  api.setRecords(api.SEED.filter(o => ids.includes(o.id)));
   const html = api.renderCutoffs();
   for (const id of ['vp_math', 'vp_eco', 'vp_eng', 'internet_phys', 'zvezda_tech', 'zvezda_nat']) {
     assert(html.includes(`data-open="${id}"`));
