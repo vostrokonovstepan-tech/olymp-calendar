@@ -88,15 +88,19 @@ test('incorrect energy registrations reset once; later user registration survive
 
 test('known scores without cutoffs appear separately from unknown results', () => {
   const api = app();
-  // Unrelated new scores must not change this rendering regression.
-  const ids = ['vp_math', 'internet_phys', 'zvezda_tech', 'zvezda_nat', 'mosh_phys', 'nto', 'ranepa_eco'];
-  api.setRecords(api.SEED.filter(o => ids.includes(o.id)));
+  // Fixed records keep changes in the participant's calendar out of this UI test.
+  const known = ['vp_math', 'internet_phys', 'zvezda_tech', 'zvezda_nat'];
+  const pending = ['mosh_phys', 'nto', 'ranepa_eco'];
+  api.setRecords([...known, ...pending].map((id, i) => ({
+    id, name: id, subject: 'Физика',
+    stages: [{ type: 'Отборочный этап', done: known.includes(id), score: i === 0 ? '92,86/100' : '85' }],
+  })));
   const html = api.renderCutoffs();
   for (const id of ['vp_math', 'internet_phys', 'zvezda_tech', 'zvezda_nat']) {
     assert(html.includes(`data-open="${id}"`));
     assert(!api.renderWaiting().includes(`data-open="${id}"`));
   }
-  assert.equal((html.match(/data-open=/g) || []).length, 8);
+  assert.equal((html.match(/data-open=/g) || []).length, 4);
   assert(html.includes('92,86/100'));
   for (const id of ['mosh_phys', 'nto', 'ranepa_eco']) assert(!html.includes(`data-open="${id}"`));
 });
