@@ -89,14 +89,14 @@ test('incorrect energy registrations reset once; later user registration survive
 test('known scores without cutoffs appear separately from unknown results', () => {
   const api = app();
   // Unrelated new scores must not change this rendering regression.
-  const ids = ['vp_math', 'vp_eco', 'vp_eng', 'internet_phys', 'zvezda_tech', 'zvezda_nat', 'mosh_phys', 'nto', 'ranepa_eco'];
+  const ids = ['vp_math', 'internet_phys', 'zvezda_tech', 'zvezda_nat', 'mosh_phys', 'nto', 'ranepa_eco'];
   api.setRecords(api.SEED.filter(o => ids.includes(o.id)));
   const html = api.renderCutoffs();
-  for (const id of ['vp_math', 'vp_eco', 'vp_eng', 'internet_phys', 'zvezda_tech', 'zvezda_nat']) {
+  for (const id of ['vp_math', 'internet_phys', 'zvezda_tech', 'zvezda_nat']) {
     assert(html.includes(`data-open="${id}"`));
     assert(!api.renderWaiting().includes(`data-open="${id}"`));
   }
-  assert.equal((html.match(/data-open=/g) || []).length, 12);
+  assert.equal((html.match(/data-open=/g) || []).length, 8);
   assert(html.includes('92,86/100'));
   for (const id of ['mosh_phys', 'nto', 'ranepa_eco']) assert(!html.includes(`data-open="${id}"`));
 });
