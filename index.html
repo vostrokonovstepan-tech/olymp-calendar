@@ -299,62 +299,6 @@ const SEED=[
     ]
   },
   {
-    "id": "vp_eco",
-    "v": 5,
-    "name": "Высшая проба — Экономика",
-    "subject": "Экономика",
-    "level": "",
-    "site": "https://olymp.hse.ru/mmo/",
-    "note": "2 тур отборочного этапа написан 21 ноября 2026. Результат: 100 баллов. Ждём проходных баллов в финал. Финал очно 5–15 фев 2027, точная дата профиля — в расписании на сайте.",
-    "stages": [
-      {
-        "type": "Отборочный этап",
-        "name": "2 тур (16-го занят ШВБ — пишу 21-го) · 100 баллов",
-        "date": "2026-11-21",
-        "end": "",
-        "time": "15:30",
-        "score": "100",
-        "done": true,
-        "resultKnown": true
-      },
-      {
-        "type": "Заключительный этап",
-        "name": "очно, окно 5–15 фев",
-        "date": "",
-        "end": "",
-        "time": ""
-      }
-    ]
-  },
-  {
-    "id": "vp_eng",
-    "v": 4,
-    "name": "Высшая проба — Инженерные науки",
-    "subject": "Физика",
-    "level": "",
-    "site": "https://olymp.hse.ru/mmo/",
-    "note": "2 тур отборочного этапа написан 15 ноября 2026. Результат: 80 баллов. Ждём проходных баллов в финал. Финал очно 5–15 фев 2027, точная дата профиля — в расписании на сайте.",
-    "stages": [
-      {
-        "type": "Отборочный этап",
-        "name": "2 тур · 80 баллов",
-        "date": "2026-11-15",
-        "end": "",
-        "time": "15:00",
-        "score": "80",
-        "done": true,
-        "resultKnown": true
-      },
-      {
-        "type": "Заключительный этап",
-        "name": "очно, окно 5–15 фев",
-        "date": "",
-        "end": "",
-        "time": ""
-      }
-    ]
-  },
-  {
     "id": "vern_eco",
     "name": "Олимпиада Вернадского",
     "subject": "Экономика",
@@ -2253,7 +2197,7 @@ const SEED=[
 const REGISTRATION_RESETS={hope_math:2,hope_phys:3};
 // Apply newly reported scores once, including when a stored stage has an empty score.
 const RESULT_UPDATES={prod:3,vsosh_math:3};
-const REMOVED=['spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng'];
+const REMOVED=['vp_eco','vp_eng','spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng'];
 async function getKV(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}
   if(useCS){try{const c=await csCall('getItem',k);if(c)v=c}catch(e){}}return v}
 function setKV(k,v){try{localStorage.setItem(k,v)}catch(e){} if(useCS)csCall('setItem',k,v).catch(()=>{})}
