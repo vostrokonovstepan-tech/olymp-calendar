@@ -1646,6 +1646,33 @@ const SEED=[
     ]
   },
   {
+    "id": "nto_business_automation",
+    "name": "НТО — Автоматизация бизнес-процессов",
+    "subject": "Информатика",
+    "level": "",
+    "site": "https://ntcontest.ru/tracks/nto-school/proekt-novogo-proizvodstva/avtomatizatsiya-bisnes-protsessov/",
+    "note": "Команда прошла в финал. Предварительные даты: 15–20 марта 2027, Москва. Организаторы отмечают, что даты могут измениться. Подтверждение и детали — в личном кабинете «Талант». Расписание: https://ntcontest.ru/participants/schedule/.",
+    "stages": [
+      {
+        "type": "Отборочный этап",
+        "name": "командный этап — допуск в финал подтверждён",
+        "date": "2026-11-10",
+        "end": "2026-12-11",
+        "time": "",
+        "done": true,
+        "resultKnown": true,
+        "cutoffKnown": true
+      },
+      {
+        "type": "Заключительный этап",
+        "name": "очно, Москва — предварительно",
+        "date": "2027-03-15",
+        "end": "2027-03-20",
+        "time": ""
+      }
+    ]
+  },
+  {
     "id": "prod",
     "v": 3,
     "name": "Международная олимпиада PROD",
@@ -1949,23 +1976,6 @@ const SEED=[
     ]
   },
   {
-    "id": "hse_nn_eco",
-    "name": "Олимпиада по экономике (НИУ ВШЭ — Нижний Новгород)",
-    "subject": "Экономика",
-    "level": "",
-    "site": "",
-    "note": "Очно: НИУ ВШЭ — Нижний Новгород, ул. Костина, д. 2. Начало в 9:30 — прийти заранее, взять паспорт.",
-    "stages": [
-      {
-        "type": "Другое",
-        "name": "очно, ул. Костина, 2",
-        "date": "2026-11-14",
-        "end": "",
-        "time": "09:30"
-      }
-    ]
-  },
-  {
     "id": "vsosh_math",
     "v": 3,
     "name": "ВсОШ — математика",
@@ -2074,7 +2084,7 @@ const SEED=[
 const REGISTRATION_RESETS={hope_math:2,hope_phys:3};
 // Apply newly reported scores once, including when a stored stage has an empty score.
 const RESULT_UPDATES={prod:3,vsosh_math:3};
-const REMOVED=['vp_eco','vp_eng','spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng','izum_math','izum_phys','izum_eng'];
+const REMOVED=['vp_eco','vp_eng','spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng','izum_math','izum_phys','izum_eng','hse_nn_eco'];
 async function getKV(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}
   if(useCS){try{const c=await csCall('getItem',k);if(c)v=c}catch(e){}}return v}
 function setKV(k,v){try{localStorage.setItem(k,v)}catch(e){} if(useCS)csCall('setItem',k,v).catch(()=>{})}
