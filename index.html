@@ -696,129 +696,6 @@ const SEED=[
     ]
   },
   {
-    "id": "izum_math",
-    "name": "Изумруд (УрФУ) — Математика",
-    "subject": "Математика",
-    "level": "3",
-    "site": "https://dovuz.urfu.ru/olymps/izumrud",
-    "note": "Регистрация и отбор до 19 января 2027. Подтверждения твоей регистрации нет. При допуске 20–24 января выбрать город и загрузить документы. Общий период финалов 30 января — 2 февраля; точную дату своего профиля уточнить.",
-    "stages": [
-      {
-        "type": "Отборочный этап",
-        "name": "онлайн — сдать до",
-        "date": "2027-01-19",
-        "end": "",
-        "time": ""
-      },
-      {
-        "type": "Заключительный этап",
-        "name": "очно",
-        "date": "2027-01-30",
-        "end": "2027-02-02",
-        "time": ""
-      },
-      {
-        "type": "Регистрация",
-        "name": "на отбор — проверить заявку",
-        "date": "",
-        "end": "2027-01-19",
-        "time": "",
-        "done": false
-      },
-      {
-        "type": "Регистрация",
-        "name": "на финал — город и документы, при допуске",
-        "date": "2027-01-20",
-        "end": "2027-01-24",
-        "time": "",
-        "done": false
-      }
-    ],
-    "v": 2
-  },
-  {
-    "id": "izum_phys",
-    "name": "Изумруд (УрФУ) — Физика",
-    "subject": "Физика",
-    "level": "",
-    "site": "https://dovuz.urfu.ru/olymps/izumrud",
-    "note": "Регистрация и отбор до 19 января 2027. Подтверждения твоей регистрации нет. При допуске 20–24 января выбрать город и загрузить документы. Общий период финалов 30 января — 2 февраля; точную дату своего профиля уточнить.",
-    "stages": [
-      {
-        "type": "Отборочный этап",
-        "name": "онлайн — сдать до",
-        "date": "2027-01-19",
-        "end": "",
-        "time": ""
-      },
-      {
-        "type": "Заключительный этап",
-        "name": "очно",
-        "date": "2027-01-30",
-        "end": "2027-02-02",
-        "time": ""
-      },
-      {
-        "type": "Регистрация",
-        "name": "на отбор — проверить заявку",
-        "date": "",
-        "end": "2027-01-19",
-        "time": "",
-        "done": false
-      },
-      {
-        "type": "Регистрация",
-        "name": "на финал — город и документы, при допуске",
-        "date": "2027-01-20",
-        "end": "2027-01-24",
-        "time": "",
-        "done": false
-      }
-    ],
-    "v": 2
-  },
-  {
-    "id": "izum_eng",
-    "name": "Изумруд (УрФУ) — Инженерные науки",
-    "subject": "Физика",
-    "level": "",
-    "site": "https://dovuz.urfu.ru/olymps/izumrud",
-    "note": "Регистрация и отбор до 19 января 2027. Подтверждения твоей регистрации нет. При допуске 20–24 января выбрать город и загрузить документы. Общий период финалов 30 января — 2 февраля; точную дату своего профиля уточнить.",
-    "stages": [
-      {
-        "type": "Отборочный этап",
-        "name": "онлайн — сдать до",
-        "date": "2027-01-19",
-        "end": "",
-        "time": ""
-      },
-      {
-        "type": "Заключительный этап",
-        "name": "очно",
-        "date": "2027-01-30",
-        "end": "2027-02-02",
-        "time": ""
-      },
-      {
-        "type": "Регистрация",
-        "name": "на отбор — проверить заявку",
-        "date": "",
-        "end": "2027-01-19",
-        "time": "",
-        "done": false
-      },
-      {
-        "type": "Регистрация",
-        "name": "на финал — город и документы, при допуске",
-        "date": "2027-01-20",
-        "end": "2027-01-24",
-        "time": "",
-        "done": false
-      }
-    ],
-    "v": 2
-  },
-  {
     "id": "rosatom_phys",
     "v": 3,
     "name": "Росатом — Физика",
@@ -2197,7 +2074,7 @@ const SEED=[
 const REGISTRATION_RESETS={hope_math:2,hope_phys:3};
 // Apply newly reported scores once, including when a stored stage has an empty score.
 const RESULT_UPDATES={prod:3,vsosh_math:3};
-const REMOVED=['vp_eco','vp_eng','spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng'];
+const REMOVED=['vp_eco','vp_eng','spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng','izum_math','izum_phys','izum_eng'];
 async function getKV(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}
   if(useCS){try{const c=await csCall('getItem',k);if(c)v=c}catch(e){}}return v}
 function setKV(k,v){try{localStorage.setItem(k,v)}catch(e){} if(useCS)csCall('setItem',k,v).catch(()=>{})}
