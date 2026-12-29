@@ -194,53 +194,55 @@ const SEED_VER='seed1';
 const SEED=[
   {
     "id": "phystech_phys",
-    "v": 3,
-    "urgent": true,
+    "v": 4,
+    "urgent": false,
     "name": "Физтех",
     "subject": "Физика",
     "level": "1",
     "site": "https://olymp-online.mipt.ru/events",
-    "note": "Прошёл на заключительный этап. Зарегистрироваться отдельно по каждому предмету до 26 декабря 2026, 12:00 МСК. Нужна справка из школы с печатью, выданная не ранее 1 октября 2026. Проверить, что в ЛК сформирована анкета с городом участия по каждому предмету. Источник: https://olymp-online.mipt.ru/articles/181",
+    "note": "Регистрация на финал подтверждена. Площадка: НГПУ им. К. Минина, Нижний Новгород. Начало в 10:00 МСК. Памятка: https://olymp-online.mipt.ru/folders/file/48",
     "stages": [
       {
         "type": "Регистрация",
         "name": "на заключительный этап — выбрать площадку",
         "date": "2026-12-16",
         "end": "2026-12-26",
-        "time": "12:00"
+        "time": "12:00",
+        "done": true
       },
       {
         "type": "Заключительный этап",
-        "name": "очно",
+        "name": "НГПУ им. К. Минина, Нижний Новгород",
         "date": "2027-02-13",
         "end": "",
-        "time": ""
+        "time": "10:00"
       }
     ]
   },
   {
     "id": "phystech_math",
-    "v": 3,
-    "urgent": true,
+    "v": 4,
+    "urgent": false,
     "name": "Физтех",
     "subject": "Математика",
     "level": "1",
     "site": "https://olymp-online.mipt.ru/events",
-    "note": "Прошёл на заключительный этап. Зарегистрироваться отдельно по каждому предмету до 26 декабря 2026, 12:00 МСК. Нужна справка из школы с печатью, выданная не ранее 1 октября 2026. Проверить, что в ЛК сформирована анкета с городом участия по каждому предмету. Источник: https://olymp-online.mipt.ru/articles/181",
+    "note": "Регистрация на финал подтверждена. Площадка: МФТИ, Долгопрудный. Начало в 10:00 МСК. Памятка: https://olymp-online.mipt.ru/folders/file/48",
     "stages": [
       {
         "type": "Регистрация",
         "name": "на заключительный этап — выбрать площадку",
         "date": "2026-12-16",
         "end": "2026-12-26",
-        "time": "12:00"
+        "time": "12:00",
+        "done": true
       },
       {
         "type": "Заключительный этап",
-        "name": "очно",
+        "name": "МФТИ, Долгопрудный",
         "date": "2027-02-14",
         "end": "",
-        "time": ""
+        "time": "10:00"
       }
     ]
   },
@@ -250,14 +252,14 @@ const SEED=[
     "subject": "Физика",
     "level": "2",
     "site": "https://olymp.bmstu.ru/ru/physics-olymp",
-    "note": "Прошёл на заключительный этап. Дату финала следить на сайте и в их Telegram-канале. Проверить в ЛК/приглашении необходимость отдельной записи на финал и документов; срок пока не установлен. Это контрольная задача, факт открытой регистрации не подтверждён.",
+    "note": "Физика: прошёл на финал и планирует участвовать. Запись на финал с выбором площадки через личный кабинет.",
     "stages": [
       {
         "type": "Заключительный этап",
         "name": "очно",
-        "date": "",
+        "date": "2027-03-06",
         "end": "",
-        "time": ""
+        "time": "10:00"
       },
       {
         "type": "Регистрация",
@@ -268,16 +270,16 @@ const SEED=[
         "done": false
       }
     ],
-    "v": 2
+    "v": 3
   },
   {
     "id": "vp_math",
-    "v": 4,
+    "v": 5,
     "name": "Высшая проба — Математика",
     "subject": "Математика",
     "level": "",
     "site": "https://olymp.hse.ru/mmo/",
-    "note": "2 тур отборочного этапа написан 20 ноября 2026. Результат: 85 баллов. Ждём проходных баллов в финал. Финал очно 5–15 фев 2027, точная дата профиля — в расписании на сайте.",
+    "note": "Допуск и регистрация на финал подтверждены. Нижний Новгород. Математика 11 класса: 5 февраля, 10:00–14:00 МСК. Взять паспорт и распечатанный титульный лист из личного кабинета. Расписание: https://olymp.hse.ru/mmo/timetable2",
     "stages": [
       {
         "type": "Отборочный этап",
@@ -287,14 +289,23 @@ const SEED=[
         "time": "09:00",
         "score": "85",
         "done": true,
-        "resultKnown": true
+        "resultKnown": true,
+        "cutoffKnown": true
       },
       {
         "type": "Заключительный этап",
-        "name": "очно, окно 5–15 фев",
-        "date": "",
+        "name": "Нижний Новгород",
+        "date": "2027-02-05",
         "end": "",
-        "time": ""
+        "time": "10:00"
+      },
+      {
+        "type": "Регистрация",
+        "name": "на финал — Нижний Новгород",
+        "date": "",
+        "end": "2027-01-11",
+        "time": "",
+        "done": true
       }
     ]
   },
@@ -378,13 +389,13 @@ const SEED=[
   },
   {
     "id": "mosh_eco",
-    "v": 4,
+    "v": 5,
     "name": "МОШ по экономике",
     "subject": "Экономика",
     "level": "3",
     "urgent": true,
     "site": "https://olimpiada.ru/activity/110",
-    "note": "Отбор по экономике написан 8 декабря 2026. Ждём результатов.",
+    "note": "Отбор по экономике: 100 баллов. Финал 14 февраля при официальном допуске. Площадка и запись уточняются.",
     "stages": [
       {
         "type": "Регистрация",
@@ -400,12 +411,15 @@ const SEED=[
         "date": "2026-12-08",
         "end": "2026-12-14",
         "time": "",
-        "done": true
+        "done": true,
+        "score": "100",
+        "resultKnown": true,
+        "cutoffKnown": false
       },
       {
         "type": "Заключительный этап",
-        "name": "",
-        "date": "",
+        "name": "очно, при допуске",
+        "date": "2027-02-14",
         "end": "",
         "time": ""
       }
@@ -413,12 +427,12 @@ const SEED=[
   },
   {
     "id": "lomo_math",
-    "v": 3,
+    "v": 4,
     "name": "Ломоносов — Математика",
     "subject": "Математика",
     "level": "",
     "site": "https://olymp.msu.ru/",
-    "note": "Зарегистрирован. По сообщению организаторов отбор перенесён на 20–27 ноября 2026. Отборочный этап написан. Ждём результатов.",
+    "note": "Отбор написан. Результат: 90 баллов. Допуск в финал уточняется.",
     "stages": [
       {
         "type": "Регистрация",
@@ -434,7 +448,10 @@ const SEED=[
         "date": "2026-11-20",
         "end": "2026-11-27",
         "time": "",
-        "done": true
+        "done": true,
+        "score": "90",
+        "resultKnown": true,
+        "cutoffKnown": false
       },
       {
         "type": "Заключительный этап",
@@ -447,12 +464,12 @@ const SEED=[
   },
   {
     "id": "lomo_bus",
-    "v": 2,
+    "v": 3,
     "name": "Ломоносов — Предпринимательство",
     "subject": "Экономика",
     "level": "",
     "site": "https://olymp.msu.ru/",
-    "note": "Зарегистрирован. Отборочный этап написан. Ждём результатов.",
+    "note": "Отбор написан. Результат: 100 баллов. Допуск в финал уточняется.",
     "stages": [
       {
         "type": "Регистрация",
@@ -468,7 +485,10 @@ const SEED=[
         "date": "2026-11-20",
         "end": "2026-11-27",
         "time": "",
-        "done": true
+        "done": true,
+        "score": "100",
+        "resultKnown": true,
+        "cutoffKnown": false
       },
       {
         "type": "Заключительный этап",
@@ -481,12 +501,12 @@ const SEED=[
   },
   {
     "id": "lomo_phys",
-    "v": 2,
+    "v": 3,
     "name": "Ломоносов — Физика",
     "subject": "Физика",
     "level": "",
     "site": "https://olymp.msu.ru/",
-    "note": "Зарегистрирован. Отборочный этап написан. Ждём результатов.",
+    "note": "Отбор написан. Результат: 58 баллов. Допуск в финал уточняется.",
     "stages": [
       {
         "type": "Регистрация",
@@ -502,7 +522,10 @@ const SEED=[
         "date": "2026-11-27",
         "end": "2026-12-04",
         "time": "",
-        "done": true
+        "done": true,
+        "score": "58",
+        "resultKnown": true,
+        "cutoffKnown": false
       },
       {
         "type": "Заключительный этап",
@@ -515,12 +538,12 @@ const SEED=[
   },
   {
     "id": "lomo_mechanics",
-    "v": 4,
+    "v": 5,
     "name": "Ломоносов — механика и математическое моделирование",
     "subject": "Математика",
     "level": "",
     "site": "https://olymp.msu.ru/rus/event/11016/",
-    "note": "Отборочный этап написан. Ждём результатов. Москва, МГУ; формат и дату финала уточнить.",
+    "note": "Отбор написан. Результат: 90 баллов. Допуск в финал уточняется.",
     "stages": [
       {
         "type": "Регистрация",
@@ -536,7 +559,10 @@ const SEED=[
         "date": "2026-11-20",
         "end": "2026-11-27",
         "time": "",
-        "done": true
+        "done": true,
+        "score": "90",
+        "resultKnown": true,
+        "cutoffKnown": false
       }
     ]
   },
@@ -631,12 +657,12 @@ const SEED=[
   },
   {
     "id": "shvb_math",
-    "v": 3,
+    "v": 4,
     "name": "Шаг в будущее (МГТУ им. Баумана)",
     "subject": "Математика",
     "level": "",
     "site": "https://olymp.bmstu.ru",
-    "note": "Отбор написан 16 ноября 2026. Результат: 38 баллов. Ждём проходных баллов. Площадка: АНОО «Школа №800», Нижний Новгород.",
+    "note": "Математика: прошёл на финал и планирует участвовать. Запись на финал с выбором площадки через личный кабинет. 38 баллов при проходном 20.",
     "stages": [
       {
         "type": "Отборочный этап",
@@ -646,7 +672,23 @@ const SEED=[
         "time": "10:00",
         "done": true,
         "resultKnown": true,
-        "score": "38"
+        "score": "38",
+        "cutoffKnown": true
+      },
+      {
+        "type": "Заключительный этап",
+        "name": "очно",
+        "date": "2027-02-22",
+        "end": "",
+        "time": ""
+      },
+      {
+        "type": "Регистрация",
+        "name": "на финал — выбрать площадку",
+        "date": "2027-01-20",
+        "end": "",
+        "time": "",
+        "done": false
       }
     ]
   },
@@ -861,7 +903,7 @@ const SEED=[
     "subject": "Физика",
     "level": "2",
     "site": "https://www.olimpiadakurchatov.ru/",
-    "note": "Регистрация открыта, подтверждения твоей заявки нет: зарегистрироваться сейчас. Отдельный крайний срок регистрации по первоисточнику пока не подтверждён. Отбор 9–16 января 2027, 4 часа с запуска. Источник: https://olimpiadakurchatov.ru/tpost/oyj1dpvdt1-dostupna-registratsiya-na-otborochnii-et",
+    "note": "Регистрация подтверждена по физике и математике. Онлайн-отбор 9–16 января.",
     "stages": [
       {
         "type": "Отборочный этап",
@@ -883,10 +925,43 @@ const SEED=[
         "date": "",
         "end": "",
         "time": "",
-        "done": false
+        "done": true
       }
     ],
-    "v": 2
+    "v": 3
+  },
+  {
+    "id": "kurchatov_math",
+    "name": "Курчатов — математика",
+    "subject": "Математика",
+    "level": "",
+    "site": "https://www.olimpiadakurchatov.ru/",
+    "note": "Регистрация по математике подтверждена. Онлайн-отбор 9–16 января.",
+    "stages": [
+      {
+        "type": "Отборочный этап",
+        "name": "онлайн, 4 часа",
+        "date": "2027-01-09",
+        "end": "2027-01-16",
+        "time": ""
+      },
+      {
+        "type": "Заключительный этап",
+        "name": "",
+        "date": "",
+        "end": "",
+        "time": ""
+      },
+      {
+        "type": "Регистрация",
+        "name": "на отбор — регистрация открыта",
+        "date": "",
+        "end": "",
+        "time": "",
+        "done": true
+      }
+    ],
+    "v": 3
   },
   {
     "id": "pvg_phys",
@@ -923,13 +998,13 @@ const SEED=[
   },
   {
     "id": "spbu_phys",
-    "v": 4,
+    "v": 5,
     "name": "Олимпиада СПбГУ — физика",
     "subject": "Физика",
     "level": "2",
     "urgent": true,
     "site": "https://olympiada.spbu.ru/",
-    "note": "Отбор написан. Ждём результатов. Результаты отбора 25 декабря; регистрация на финал с 30 декабря 2026, дата закрытия пока не подтверждена. Источник: https://sch-olymp.spbu.ru/",
+    "note": "Отбор: 100 баллов. Проверить статус допуска в ЛК. Регистрация на финал открывается 30 декабря. Финал пересекается с физикой «Физтеха».",
     "stages": [
       {
         "type": "Регистрация",
@@ -945,14 +1020,17 @@ const SEED=[
         "date": "2026-10-20",
         "end": "2026-12-01",
         "time": "",
-        "done": true
+        "done": true,
+        "score": "100",
+        "resultKnown": true,
+        "cutoffKnown": false
       },
       {
         "type": "Заключительный этап",
-        "name": "~фев–март",
-        "date": "",
+        "name": "очно, при допуске",
+        "date": "2027-02-13",
         "end": "",
-        "time": ""
+        "time": "12:00"
       },
       {
         "type": "Регистрация",
@@ -1383,13 +1461,13 @@ const SEED=[
   },
   {
     "id": "ranepa_eco",
-    "v": 4,
+    "v": 5,
     "name": "Олимпиада РАНХиГС — экономика",
     "subject": "Экономика",
     "level": "3",
     "urgent": false,
     "site": "https://ucheba.ru/for-abiturients/olympiads/12",
-    "note": "Отбор выполнен (подтверждено 17 ноября 2026). Ждать результатов. Финал очно янв–фев, есть площадка в Нижнем Новгороде; дату уточнить. Проверить результат 22 декабря; при допуске отдельно зарегистрироваться на финал 22 декабря — 18 января. Источник: https://www.ranepa.ru/articles/olimpiady-po-ekonomike-daty-etapy-i-lgoty-pri-postuplenii/",
+    "note": "Нужно зарегистрироваться на финал до 18 января 2027, 18:00 МСК. Финал по экономике — 3 февраля. Выбрать площадку в личном кабинете.",
     "stages": [
       {
         "type": "Регистрация",
@@ -1409,30 +1487,30 @@ const SEED=[
       },
       {
         "type": "Заключительный этап",
-        "name": "очно, Нижний Новгород",
-        "date": "",
+        "name": "очно, площадку выбрать",
+        "date": "2027-02-03",
         "end": "",
         "time": ""
       },
       {
         "type": "Регистрация",
-        "name": "на заключительный этап — только при допуске",
+        "name": "на финал — выбрать площадку",
         "date": "2026-12-22",
         "end": "2027-01-18",
-        "time": "",
+        "time": "18:00",
         "done": false
       }
     ]
   },
   {
     "id": "spbu_eco",
-    "v": 4,
+    "v": 5,
     "name": "Олимпиада СПбГУ — экономика",
     "subject": "Экономика",
     "level": "2",
     "urgent": true,
     "site": "https://olympiada.spbu.ru/",
-    "note": "Отбор написан. Ждём результатов. Результаты отбора 25 декабря; регистрация на финал с 30 декабря 2026, дата закрытия пока не подтверждена. Источник: https://sch-olymp.spbu.ru/",
+    "note": "Отбор: 100 баллов. Проверить статус допуска в ЛК. Регистрация на финал открывается 30 декабря. Финал 7 февраля, с 12:00 МСК.",
     "stages": [
       {
         "type": "Регистрация",
@@ -1448,14 +1526,17 @@ const SEED=[
         "date": "2026-10-20",
         "end": "2026-12-01",
         "time": "",
-        "done": true
+        "done": true,
+        "score": "100",
+        "resultKnown": true,
+        "cutoffKnown": false
       },
       {
         "type": "Заключительный этап",
-        "name": "~фев–март",
-        "date": "",
+        "name": "очно, при допуске",
+        "date": "2027-02-07",
         "end": "",
-        "time": ""
+        "time": "12:00"
       },
       {
         "type": "Регистрация",
@@ -1674,12 +1755,12 @@ const SEED=[
   },
   {
     "id": "prod",
-    "v": 3,
+    "v": 4,
     "name": "Международная олимпиада PROD",
     "subject": "Информатика",
     "level": "",
     "site": "https://prodcontest.com/",
-    "note": "Первый отборочный этап написан 6 декабря 2026. Результат 100/100 — подтверждён 11 декабря. Допуск в следующий этап пока не сообщён. Материалы для подготовки: https://prodcontest.com/#materials",
+    "note": "100/100 за первый отбор, проходной 63,5. Второй отбор 12–22 января. Задания откроются 12 января в 10:00 МСК. Войти в ЛК ЦУ через почту, указанную при регистрации. Инструкция: https://prodcontest.com/second",
     "stages": [
       {
         "type": "Регистрация",
@@ -1697,7 +1778,15 @@ const SEED=[
         "time": "",
         "done": true,
         "resultKnown": true,
-        "score": "100/100"
+        "score": "100/100",
+        "cutoffKnown": true
+      },
+      {
+        "type": "Отборочный этап",
+        "name": "2 этап, онлайн",
+        "date": "2027-01-12",
+        "end": "2027-01-22",
+        "time": "10:00"
       }
     ]
   },
@@ -2083,8 +2172,8 @@ const SEED=[
 // Explicit corrections apply once; later registrations marked by the user stay complete.
 const REGISTRATION_RESETS={hope_math:2,hope_phys:3};
 // Apply newly reported scores once, including when a stored stage has an empty score.
-const RESULT_UPDATES={prod:3,vsosh_math:3};
-const REMOVED=['vp_eco','vp_eng','spbu_math','kurchatov_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng','izum_math','izum_phys','izum_eng','hse_nn_eco'];
+const RESULT_UPDATES={prod:3,vsosh_math:3,lomo_phys:3,lomo_bus:3,lomo_math:4,lomo_mechanics:5,spbu_phys:5,spbu_eco:5,mosh_eco:5};
+const REMOVED=['vp_eco','vp_eng','spbu_math','itmo_math','vp_bus','vp_fin','innop_math','shvb_eng','izum_math','izum_phys','izum_eng','hse_nn_eco'];
 async function getKV(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}
   if(useCS){try{const c=await csCall('getItem',k);if(c)v=c}catch(e){}}return v}
 function setKV(k,v){try{localStorage.setItem(k,v)}catch(e){} if(useCS)csCall('setItem',k,v).catch(()=>{})}
@@ -2107,7 +2196,7 @@ async function applySeed(){
   if(legacy) done.push('phystech_phys','phystech_math','shvb_phys');
   let vmap={}; try{vmap=JSON.parse(await getKV('seed_v')||'{}')}catch(e){}
   let vChanged=false, updated=0;
-  const todo=SEED.filter(s=>!done.includes(s.id));
+  const todo=SEED.filter(s=>!done.includes(s.id)||(s.id==='kurchatov_math'&&vmap[s.id]===-1));
   for(const s of todo){ if(!olys.some(o=>o.id===s.id)){const n=JSON.parse(JSON.stringify(s));delete n.v;saveOly(n)} vmap[s.id]=s.v||1; vChanged=true; }
   if(todo.length) setKV('seeded_ids',[...new Set(done.concat(todo.map(s=>s.id)).filter(Boolean))].join(','));
   for(const s of SEED){ const v=s.v||1; if(v>(vmap[s.id]||1)){ const o=olys.find(x=>x.id===s.id); if(o){saveOly(mergeSeed(o,s,vmap[s.id]||1));updated++} vmap[s.id]=v; vChanged=true; } }
